@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: warehouse
+    database: "{{ 'ANALYTICS' if target.type == 'snowflake' else target.database }}"
+    schema: "{{ 'RAW' if target.type == 'snowflake' else 'warehouse' }}"
+    description: Schéma en étoile construit par l'ETL des semaines 7-8.
+    tables:
+      - name: dim_companies
+      - name: dim_date
+      - name: dim_geography
+      - name: dim_sectors
+      - name: fact_campaign_logs
+      

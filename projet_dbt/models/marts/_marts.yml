@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_campaign_logs_enriched
+    description: "Logs d'envoi enrichis (entreprise, pays, secteur, date)."
+    columns:
+      - name: log_key
+        tests: [unique, not_null]
+
+  - name: mart_companies
+    description: "Table finale des entreprises."
+    columns:
+      - name: company_key
+        tests: [unique, not_null]
+
+  - name: mart_campaigns_by_sector_month
+    description: "Nombre d'envois et d'entreprises par secteur, mois et statut."
+    columns:
+      - name: nb_logs
+        tests: [not_null]
+
+  - name: fct_campaign_logs
+    description: "Table de faits incrémentale des envois."
+    columns:
+      - name: log_key
+        tests: [unique, not_null]
